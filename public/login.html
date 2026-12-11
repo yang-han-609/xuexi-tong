@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 · 学习TONG｜在线刷题与错题本</title>
+  <link rel="stylesheet" href="/assets/fonts/source-serif-4/source-serif-4.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+  <main class="auth-layout">
+    <section class="auth-cover">
+      <div>
+        <div class="issue">学习TONG</div>
+        <h1>把错题，<br>读成会的题。</h1>
+        <p class="lead">刷题、判分、错题本与学情，一处完成。</p>
+      </div>
+      <div class="cover-foot">
+        <span class="tiny">在线刷题与错题本</span>
+        <span class="stamp">已批</span>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="issue">账号登录</div>
+        <h2>欢迎回来</h2>
+        <p class="muted">用你的账号进入练习大厅。</p>
+
+        <form class="auth-form" id="login-form">
+          <div class="field">
+            <label for="username">用户名</label>
+            <input class="input" id="username" name="username" autocomplete="username" required maxlength="20" placeholder="例如：student01">
+            <p class="field-help">使用注册时填写的用户名。</p>
+          </div>
+          <div class="field">
+            <label for="password">密码</label>
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required maxlength="64" placeholder="至少 9 位">
+            <p class="field-help">密码 9–64 位，区分大小写。</p>
+          </div>
+          <p class="error-text" id="form-error" role="alert"></p>
+          <button class="btn btn-primary" id="submit-btn" type="submit" style="width:100%;">进入练习</button>
+        </form>
+
+        <p class="auth-switch">还没有账号？<a href="/register.html">注册一个学生账号</a></p>
+        <div class="auth-demo">演示管理员：<strong>admin / admin123</strong></div>
+        <div class="auth-lan" id="auth-lan" hidden>
+          <span class="auth-lan-label">局域网访问</span>
+          <code class="auth-lan-url" id="auth-lan-url"></code>
+          <button class="auth-lan-copy" id="auth-lan-copy" type="button">复制</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

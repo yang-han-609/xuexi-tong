@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理后台 · 学习TONG｜在线刷题与错题本</title>
+  <link rel="stylesheet" href="/assets/fonts/source-serif-4/source-serif-4.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/mybank.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <main>
+    <section class="admin-hero">
+      <div class="shell">
+        <div class="issue">管理后台</div>
+        <h1>把题库，<br>编成一本刊物。</h1>
+        <p class="lead">管理学生、题库与学习记录。</p>
+        <div class="stat-strip" id="admin-overview">
+          <div class="stat"><strong>—</strong><span>学生账号</span></div>
+          <div class="stat"><strong>—</strong><span>公共题</span></div>
+          <div class="stat"><strong>—</strong><span>学生私有题</span></div>
+          <div class="stat"><strong>—</strong><span>AI 调用</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="shell">
+        <div class="tab-bar" id="admin-tabs">
+          <button class="tab is-active" type="button" data-tab="overview">学情总览</button>
+          <button class="tab" type="button" data-tab="students">学生</button>
+          <button class="tab" type="button" data-tab="quality">题库质量</button>
+          <button class="tab" type="button" data-tab="questions">题库</button>
+          <button class="tab" type="button" data-tab="categories">分类管理</button>
+          <button class="tab" type="button" data-tab="import">文档导入</button>
+          <button class="tab" type="button" data-tab="usage">AI 用量</button>
+          <button class="tab" type="button" data-tab="ai">AI 模型</button>
+        </div>
+
+        <div class="admin-section" id="tab-overview">
+          <div class="admin-toolbar">
+            <div><h3>全局学情</h3><p class="tiny">了解整体学习节奏，并定位薄弱分类和题目。</p></div>
+            <select class="select insight-days" id="overview-days" aria-label="学情统计时间">
+              <option value="7">近 7 天</option><option value="30">近 30 天</option>
+            </select>
+          </div>
+          <div class="stat-strip insight-stats" id="learning-stats"></div>
+          <div class="insight-grid">
+            <div class="panel"><div class="panel-head"><h3>答题趋势</h3><span class="tiny">柱高为答题量</span></div><div class="panel-body" id="learning-trend"></div></div>
+            <div class="panel"><div class="panel-head"><h3>分类正确率</h3><span class="tiny">按答题量排序</span></div><div class="panel-body" id="learning-categories"></div></div>
+          </div>
+          <div class="panel mt-24"><div class="panel-head"><h3>需要关注的题</h3><span class="tiny">至少作答 3 次，按正确率从低到高</span></div><div class="table-wrap"><table class="ledger"><thead><tr><th>题号</th><th>题干</th><th>分类</th><th>作答</th><th>正确率</th></tr></thead><tbody id="learning-wrong"></tbody></table></div></div>
+        </div>
+
+        <div class="admin-section" id="tab-students" hidden>
+          <div class="admin-toolbar">
+            <div class="row">
+              <input class="input admin-search" id="student-search" type="search" placeholder="搜索用户名" maxlength="40">
+              <select class="select" id="student-status-filter" style="width:auto;min-width:120px;">
+                <option value="">全部状态</option>
+                <option value="active">正常</option>
+                <option value="disabled">已禁用</option>
+              </select>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-secondary btn-sm" id="recommend-all-btn" type="button">全体推荐练习</button>
+              <button class="btn btn-primary btn-sm" id="add-student-btn" type="button">新增学生</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>用户名</th>
+                  <th>状态</th>
+                  <th>答题数</th>
+                  <th>正确率</th>
+                  <th>错题</th>
+                  <th>最近活跃</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="student-body">
+                <tr><td colspan="8"><div class="loading">正在读取学生账号</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-section" id="tab-quality" hidden>
+          <div class="admin-toolbar">
+            <div><h3>公共题库质量</h3><p class="tiny">优先处理高错误率、无作答、缺解析和待复核题目。</p></div>
+            <select class="select" id="quality-filter" aria-label="题库质量筛选">
+              <option value="high-error">高错误率</option><option value="unanswered">无人作答</option>
+              <option value="no-analysis">缺少解析</option><option value="ai-pending">AI 待复核</option>
+              <option value="disabled">已禁用</option><option value="all">全部公共题</option>
+            </select>
+          </div>
+          <div class="stat-strip insight-stats" id="quality-stats"></div>
+          <div class="table-wrap"><table class="ledger"><thead><tr><th>题号</th><th>题干</th><th>分类</th><th>作答</th><th>正确率</th><th>状态</th><th>操作</th></tr></thead><tbody id="quality-body"></tbody></table></div>
+        </div>
+
+        <div class="admin-section" id="tab-questions" hidden>
+          <div class="admin-toolbar">
+            <div class="row">
+              <select class="select" id="admin-scope" style="width:auto;min-width:130px;">
+                <option value="all">全部题库</option>
+                <option value="public">公共题库</option>
+                <option value="private">学生私有</option>
+              </select>
+              <select class="select" id="admin-status" style="width:auto;min-width:120px;">
+                <option value="">全部状态</option>
+                <option value="published">已上架</option>
+                <option value="hidden">已下架</option>
+                <option value="disabled">已禁用</option>
+              </select>
+              <select class="select" id="admin-category" style="width:auto;min-width:130px;">
+                <option value="">全部分类</option>
+              </select>
+              <input class="input admin-search" id="admin-search" type="search" placeholder="搜索题干" maxlength="80">
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" id="admin-add-btn" type="button">新增公共题</button>
+              <button class="btn btn-secondary btn-sm" id="admin-import-shortcut" type="button">文档导入</button>
+            </div>
+          </div>
+
+          <div class="bank-batch" id="admin-batch" hidden>
+            <div class="bank-batch-info">已选 <strong id="admin-batch-count">0</strong> 道题</div>
+            <div class="bank-batch-actions">
+              <select class="select" id="admin-batch-category" style="width:auto;min-width:130px;">
+                <option value="">统一分类</option>
+              </select>
+              <button class="btn btn-secondary btn-sm" type="button" data-batch="category">改分类</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-batch="publish">批量上架</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-batch="unpublish">批量下架</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-batch="disable">批量禁用</button>
+              <button class="btn btn-ghost btn-sm admin-danger" type="button" data-batch="delete">批量删除</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="admin-batch-clear">取消选择</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger">
+              <thead>
+                <tr>
+                  <th class="bank-select"><input type="checkbox" id="admin-q-select-all" aria-label="全选当前题目"></th>
+                  <th>题号</th>
+                  <th>题干</th>
+                  <th>归属</th>
+                  <th>分类</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="admin-question-body">
+                <tr><td colspan="7"><div class="loading">正在读取题库</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-section" id="tab-categories" hidden>
+          <div class="admin-toolbar">
+            <div><h3>分类管理</h3><p class="tiny">维护公共题库的分类；重命名与合并会同步更新题目、练习记录和推荐任务。</p></div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" id="category-add-btn" type="button">新增分类</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger">
+              <thead>
+                <tr><th>分类</th><th>备注</th><th>总题量</th><th>公共题</th><th>已上架</th><th>操作</th></tr>
+              </thead>
+              <tbody id="category-body">
+                <tr><td colspan="6"><div class="loading">正在读取分类</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-section" id="tab-import" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <h3>导入公共题库</h3>
+              <span class="tiny">导入后默认下架，确认上架后学生可见</span>
+            </div>
+            <div class="panel-body">
+              <div class="import-step">
+                <h4>1 选择文件</h4>
+                <div class="dropzone" id="admin-import-drop" role="button" tabindex="0" aria-label="选择或拖拽文件">
+                  <p class="dropzone-title">拖拽文件到此处，或<span class="dropzone-link">点击选择</span></p>
+                  <p class="dropzone-hint">支持 .docx、文字版 .pdf、.txt、.md、.json；单个文件最大 10MB</p>
+                  <div class="dropzone-file" id="admin-import-file-card" hidden>
+                    <div class="dropzone-file-main">
+                      <strong id="admin-import-file-name"></strong>
+                      <span id="admin-import-file-meta"></span>
+                    </div>
+                    <button class="dropzone-remove" type="button" id="admin-import-file-remove" aria-label="移除已选文件">×</button>
+                    <div class="progress dropzone-progress" id="admin-import-file-progress" hidden><i style="--w:0%"></i></div>
+                  </div>
+                  <input id="admin-import-file" type="file" accept=".docx,.pdf,.txt,.md,.json" hidden>
+                </div>
+              </div>
+
+              <div class="import-step">
+                <h4>2 解析方式</h4>
+                <label class="answer-check" style="display:flex;margin-bottom:8px;">
+                  <input type="radio" name="admin-imp-mode" value="ai" checked>
+                  AI 解析（格式不固定时推荐）
+                </label>
+                <label class="answer-check" style="display:flex;">
+                  <input type="radio" name="admin-imp-mode" value="rule">
+                  规则解析（题号 / 选项 / 答案格式较固定）
+                </label>
+                <p class="hint mt-8">未配置 AI 模型时会自动退回规则解析。</p>
+              </div>
+
+              <div class="import-step">
+                <h4>3 统一分类（选填）</h4>
+                <input class="input" id="admin-import-category" maxlength="40" placeholder="输入或选择已有分类">
+                <p class="hint mt-8">填写后，本次勾选导入的题全部归入此分类；留空则保留每道题解析出的分类。</p>
+              </div>
+
+              <div class="import-step">
+                <h4>4 解析与确认</h4>
+                <button class="btn btn-primary" type="button" id="admin-import-start" disabled>开始解析</button>
+                <div class="import-progress hidden" id="admin-import-progress">
+                  <span id="admin-import-progress-text">正在解析…</span>
+                  <div class="progress"><i style="--w:30%"></i></div>
+                </div>
+              </div>
+
+              <div id="admin-import-preview"></div>
+              <div class="import-actions">
+                <span class="tiny" id="admin-import-count">解析后在这里预览</span>
+                <button class="btn btn-primary" type="button" id="admin-import-confirm" disabled>确认导入</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-section" id="tab-usage" hidden>
+          <div class="admin-toolbar">
+            <div><h3>AI 用量</h3><p class="tiny">查看调用趋势、功能分布、响应耗时和失败记录。</p></div>
+            <div class="row insight-filters">
+              <select class="select" id="usage-days"><option value="7">近 7 天</option><option value="30">近 30 天</option></select>
+              <select class="select" id="usage-purpose"><option value="">全部功能</option></select>
+              <select class="select" id="usage-user"><option value="">全部学生</option></select>
+              <select class="select" id="usage-model"><option value="">全部模型</option></select>
+            </div>
+          </div>
+          <div class="stat-strip insight-stats" id="usage-stats"></div>
+          <div class="insight-grid">
+            <div class="panel"><div class="panel-head"><h3>调用趋势</h3><span class="tiny">调用量与失败量</span></div><div class="panel-body" id="usage-trend"></div></div>
+            <div class="panel"><div class="panel-head"><h3>功能分布</h3><span class="tiny">次数 / 平均耗时</span></div><div class="panel-body" id="usage-purposes"></div></div>
+          </div>
+          <div class="panel mt-24"><div class="panel-head"><h3>最近调用</h3><span class="tiny">最多显示 100 条</span></div><div class="table-wrap"><table class="ledger"><thead><tr><th>时间</th><th>学生</th><th>功能</th><th>模型</th><th>耗时</th><th>结果</th></tr></thead><tbody id="usage-body"></tbody></table></div></div>
+        </div>
+
+        <div class="admin-section" id="tab-ai" hidden>
+          <div class="ai-status" id="ai-status">正在读取 AI 配置</div>
+          <div class="admin-toolbar">
+            <div>
+              <h3 style="font-size:24px;">模型登记簿</h3>
+              <p class="tiny" style="margin:6px 0 0;">可以手动添加任意 OpenAI 兼容、Anthropic 或 Gemini 模型。</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" id="add-model-btn" type="button">添加模型</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger">
+              <thead>
+                <tr>
+                  <th>名称</th>
+                  <th>协议 / 模型</th>
+                  <th>Key</th>
+                  <th>用途</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="model-body">
+                <tr><td colspan="6"><div class="loading">正在读取模型</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel mt-32">
+            <div class="panel-head">
+              <h3>AI 出题</h3>
+              <span class="tiny">生成草稿，确认后导入为下架公共题</span>
+            </div>
+            <div class="panel-body">
+              <div class="field">
+                <label for="ai-gen-text">课程资料</label>
+                <textarea class="textarea" id="ai-gen-text" placeholder="粘贴一段课程资料，至少 20 字"></textarea>
+              </div>
+              <div class="row">
+                <label class="tiny" for="ai-gen-count">题目数量</label>
+                <input class="input" id="ai-gen-count" type="number" min="1" max="20" value="5" style="width:90px;">
+                <button class="btn btn-secondary btn-sm" id="ai-gen-btn" type="button">生成草稿</button>
+              </div>
+              <div class="gen-preview" id="ai-gen-preview"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

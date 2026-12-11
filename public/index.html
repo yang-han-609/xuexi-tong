@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>练习大厅 · 学习TONG｜在线刷题与错题本</title>
+  <link rel="stylesheet" href="/assets/fonts/source-serif-4/source-serif-4.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <div class="issue">学习TONG / 在线刷题与错题本 / 2026</div>
+          <h1>题难就先解一半，<br>路远就先走一段。</h1>
+          <p class="hero-lead">刷题、判分、错题本与学情，一处完成。</p>
+          <div class="btn-row hero-actions">
+            <button class="btn btn-primary" id="start-btn" type="button">开始练习</button>
+            <a class="btn btn-secondary" href="/mybank.html">我的题库</a>
+          </div>
+          <p class="hero-note">支持上传文档 · 错题自动收录</p>
+        </div>
+
+        <aside class="today-card" aria-labelledby="today-title">
+          <div class="today-head">
+            <span class="tag tag--brick" id="today-title">今日一题</span>
+            <span class="tiny" id="today-meta">随机抽取</span>
+          </div>
+          <div id="today-body" class="loading">正在抽取</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-label="我的数据">
+      <div class="shell">
+        <div class="stat-strip" id="stat-strip">
+          <div class="stat"><strong>—</strong><span>累计答题</span></div>
+          <div class="stat"><strong>—</strong><span>总正确率</span></div>
+          <div class="stat"><strong>—</strong><span>未掌握错题</span></div>
+          <div class="stat"><strong>—</strong><span>已完成练习</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="recommend-title">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="issue">为你推荐</div><h2 id="recommend-title">今天，练这几道。</h2></div>
+          <p>管理员推荐与你的薄弱项、错题复习，集中在这里。</p>
+        </div>
+        <div class="recommend-grid" id="recommend-list"><div class="loading">正在生成推荐</div></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="category-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="issue">按章节</div>
+            <h2 id="category-title">从薄弱处开始。</h2>
+          </div>
+          <p>选择一个分类，系统会从公共题库和你的私有题库中抽题。也可以直接随机开始。</p>
+        </div>
+        <div class="category-list" id="category-list">
+          <div class="loading">正在读取分类</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section manifesto-section" aria-label="学习主张">
+      <div class="shell">
+        <div class="issue">学习主张</div>
+        <p class="manifesto">错题不是失败，</br>是下一步的<span class="accent">目录</span>。</p>
+        <p class="manifesto-note">把每次答错的原因写进错题本，再用重练把它变成会的题。正确率只是结果，复习路径才是方法。</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="bank-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="issue">只属于你</div>
+            <h2 id="bank-title">我的题库。</h2>
+          </div>
+          <p>上传 Word 或文字版 PDF，导入自己的题目。它们默认只有你能看到、能练习。</p>
+        </div>
+        <div class="bank-teaser" id="bank-teaser">
+          <div>
+            <h3>把课程资料变成练习。</h3>
+            <p id="bank-meta">正在读取我的题库</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-secondary" href="/mybank.html">管理我的题库</a>
+            <button class="btn btn-primary" id="mine-btn" type="button">用我的题练习</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="recent-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="issue">最近</div>
+            <h2 id="recent-title">练习记录。</h2>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="/stats.html">查看学情</a>
+        </div>
+        <div class="recent-list" id="recent-list">
+          <div class="loading">正在读取记录</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

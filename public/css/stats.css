@@ -1,0 +1,141 @@
+.stats-hero {
+  padding: 56px 0 34px;
+}
+
+.stats-hero h1 {
+  max-width: 10em;
+  font-size: clamp(46px, 5vw, 88px);
+}
+
+.stats-hero .lead {
+  margin-top: 22px;
+}
+
+.stats-hero .stat-strip {
+  margin-top: 30px;
+}
+
+/* 学情有 5 项指标，桌面端排成一行 */
+@media (min-width: 961px) {
+  .stats-hero .stat-strip {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .stats-hero .stat {
+    padding: 26px 20px;
+  }
+}
+
+/* 平板 / 手机：两列，最后一项占满整行 */
+@media (max-width: 960px) {
+  .stats-hero .stat:nth-child(even) {
+    border-right: 0;
+  }
+
+  .stats-hero .stat:not(:last-child) {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .stats-hero .stat:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    border-right: 0;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.stats-panel .panel-body {
+  padding: 24px;
+}
+
+.stats-panel .day-chart {
+  overflow-x: auto;
+}
+
+.weak-list {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.weak-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.weak-item strong {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.weak-item .weak-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--muted);
+}
+
+.weak-item .rate {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  color: var(--brick);
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+.admin-grid div {
+  padding: 22px;
+  background: var(--white);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.admin-grid strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .weak-item {
+    display: block;
+  }
+
+  .weak-item .weak-meta {
+    margin-top: 8px;
+  }
+
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}

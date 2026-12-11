@@ -1,0 +1,252 @@
+.mybank-hero {
+  padding: 56px 0 34px;
+}
+
+.mybank-hero h1 {
+  max-width: 10em;
+  font-size: clamp(46px, 5vw, 88px);
+}
+
+.mybank-hero .lead {
+  margin-top: 22px;
+}
+
+.mybank-hero .stat-strip {
+  margin-top: 30px;
+}
+
+.mybank-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+
+.mybank-toolbar .chip-row {
+  align-items: center;
+}
+
+.bank-batch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: -8px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-2);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.bank-batch[hidden] {
+  display: none;
+}
+
+.bank-batch-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bank-batch-actions .input {
+  width: 190px;
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.bank-select {
+  width: 36px;
+  text-align: center;
+}
+
+.table-wrap.is-favorites .bank-select {
+  display: none;
+}
+
+.bank-select input {
+  accent-color: var(--brick);
+}
+
+.ledger tr.is-selected {
+  background: var(--paper-2);
+}
+
+.mybank-search {
+  min-width: 220px;
+}
+
+.bank-stem {
+  max-width: 520px;
+}
+
+.bank-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.bank-actions .btn {
+  min-height: 30px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.import-drop {
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-sm);
+}
+
+.import-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.import-file-info {
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.import-file-info strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.import-step {
+  margin-bottom: 22px;
+}
+
+.import-step h4 {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.import-progress {
+  margin-top: 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.import-progress .progress {
+  margin-top: 8px;
+}
+
+.import-warning {
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: #f2ded5;
+  color: var(--brick);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.import-preview {
+  margin-top: 18px;
+}
+
+.import-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.import-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 76px 92px 48px;
+  gap: 10px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.import-row.is-failed {
+  color: var(--brick);
+}
+
+.import-row .stem {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.import-row .reason {
+  grid-column: 2 / -1;
+  color: var(--brick);
+  font-size: 12px;
+}
+
+.import-row input[type="checkbox"] {
+  margin-top: 4px;
+  accent-color: var(--brick);
+}
+
+.import-row button {
+  border: 0;
+  background: transparent;
+  color: var(--brick);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.import-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+@media (max-width: 720px) {
+  .mybank-toolbar {
+    display: block;
+  }
+
+  .mybank-toolbar .btn-row {
+    margin-top: 12px;
+  }
+
+  .mybank-search {
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .import-row {
+    grid-template-columns: 24px minmax(0, 1fr) 60px;
+  }
+
+  .import-row .category,
+  .import-row .row-action {
+    display: none;
+  }
+}

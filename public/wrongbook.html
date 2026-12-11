@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>错题本 · 学习TONG｜在线刷题与错题本</title>
+  <link rel="stylesheet" href="/assets/fonts/source-serif-4/source-serif-4.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/wrongbook.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <main>
+    <section class="wrong-hero">
+      <div class="shell">
+        <div class="issue">错题本 / 复习路径</div>
+        <h1>错题不是失败，<br>是下一步的目录。</h1>
+        <p class="lead">这里收着你答错过的题。重练答对后会自动标记为已掌握，也可以手动整理。</p>
+        <div class="stat-strip stat-strip--3 wrong-stats" id="wrong-stats">
+          <div class="stat"><strong>—</strong><span>错题总数</span></div>
+          <div class="stat"><strong>—</strong><span>未掌握</span></div>
+          <div class="stat"><strong>—</strong><span>已掌握</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="shell">
+        <div class="wrong-toolbar">
+          <div class="chip-row" id="wrong-filters">
+            <button class="chip is-active" type="button" data-mastered="all">全部</button>
+            <button class="chip" type="button" data-mastered="0">未掌握</button>
+            <button class="chip" type="button" data-mastered="1">已掌握</button>
+            <select class="select" id="category-filter" aria-label="按分类筛选" style="min-width:150px;width:auto;">
+              <option value="">全部分类</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="retry-btn" type="button">错题重练</button>
+          </div>
+        </div>
+        <div class="wrong-list" id="wrong-list">
+          <div class="loading">正在读取错题</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+  <div id="ai-drawer-root"></div>
+  <script type="module" src="/js/wrongbook.js"></script>
+</body>
+</html>

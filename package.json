@@ -1,0 +1,24 @@
+{
+  "name": "xuexi-tong",
+  "version": "1.0.0",
+  "description": "学习TONG · 在线刷题与错题本",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node server/db/init.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "mammoth": "^1.13.0",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5",
+    "pdfjs-dist": "^5.4.296"
+  }
+}

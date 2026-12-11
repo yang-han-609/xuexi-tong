@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的题库 · 学习TONG｜在线刷题与错题本</title>
+  <link rel="stylesheet" href="/assets/fonts/source-serif-4/source-serif-4.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/mybank.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <main>
+    <section class="mybank-hero">
+      <div class="shell">
+        <div class="issue">我的题库 / 私有</div>
+        <h1>把资料，<br>变成自己的题。</h1>
+        <p class="lead">手工新增，或上传 Word / 文字版 PDF。这里的题默认只有你能看到、能练习。</p>
+        <div class="stat-strip" id="bank-stats">
+          <div class="stat"><strong>—</strong><span>全部题目</span></div>
+          <div class="stat"><strong>—</strong><span>已上架</span></div>
+          <div class="stat"><strong>—</strong><span>草稿 / 下架</span></div>
+          <div class="stat"><strong>—</strong><span>今日导入</span></div>
+        </div>
+        <div class="btn-row mt-24">
+          <button class="btn btn-primary" id="add-btn" type="button">新增题目</button>
+          <button class="btn btn-secondary" id="import-btn" type="button">导入文档</button>
+          <button class="btn btn-ghost" id="practice-btn" type="button">用我的题练习</button>
+          <button class="btn btn-ghost" id="favorite-practice-btn" type="button">练习收藏</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="shell">
+        <div class="mybank-toolbar">
+          <div class="chip-row" id="bank-filters">
+            <button class="chip is-active" type="button" data-status="all">全部</button>
+            <button class="chip" type="button" data-status="published">已上架</button>
+            <button class="chip" type="button" data-status="draft">草稿</button>
+            <button class="chip" type="button" data-status="hidden">已下架</button>
+            <button class="chip" type="button" data-status="disabled">已禁用</button>
+            <button class="chip" type="button" data-status="favorite">收藏 0</button>
+          </div>
+          <div class="row">
+            <select class="select" id="bank-category" aria-label="按分类筛选" style="width:auto;min-width:140px;">
+              <option value="">全部分类</option>
+            </select>
+            <input class="input mybank-search" id="bank-search" type="search" placeholder="搜索题干" maxlength="80">
+          </div>
+        </div>
+
+        <div class="bank-batch" id="bank-batch" hidden>
+          <span>已选 <strong id="bank-selected-count">0</strong> 题</span>
+          <div class="bank-batch-actions">
+            <input class="input" id="bank-batch-category" list="bank-category-options" placeholder="输入或选择统一分类" maxlength="40">
+            <datalist id="bank-category-options"></datalist>
+            <button class="btn btn-secondary btn-sm" type="button" data-batch="category">统一分类</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-batch="published">批量上架</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-batch="hidden">批量下架</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-batch="delete">批量删除</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th class="bank-select"><input type="checkbox" id="bank-all" aria-label="选择当前筛选下的全部题目" title="全选当前筛选"></th>
+                <th>题号</th>
+                <th>题干</th>
+                <th>来源</th>
+                <th>分类</th>
+                <th>状态</th>
+                <th>更新时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="bank-body">
+              <tr><td colspan="8"><div class="loading">正在读取我的题库</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+  <script type="module" src="/js/mybank.js"></script>
+</body>
+</html>

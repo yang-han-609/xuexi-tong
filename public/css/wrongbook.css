@@ -1,0 +1,165 @@
+.wrong-hero {
+  padding: 56px 0 34px;
+}
+
+.wrong-hero h1 {
+  max-width: 10em;
+  font-size: clamp(46px, 5vw, 88px);
+}
+
+.wrong-hero .lead {
+  margin-top: 22px;
+}
+
+.wrong-stats {
+  margin-top: 30px;
+}
+
+.stat-strip--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.wrong-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.wrong-list {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.wrong-item {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wrong-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.wrong-stem {
+  margin: 8px 0 0;
+  font-size: 22px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.wrong-side {
+  flex: none;
+  text-align: right;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.wrong-side .tag {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.wrong-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.wrong-detail {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.wrong-option {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.wrong-option .key {
+  width: 22px;
+  flex: none;
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.wrong-option.is-correct {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.wrong-answer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.wrong-answer strong {
+  color: var(--ink);
+}
+
+.wrong-answer .answer-text {
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+
+.wrong-ai-box {
+  margin-top: 14px;
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--rule);
+}
+
+.ai-box {
+  margin-top: 14px;
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--rule);
+}
+
+@media (max-width: 720px) {
+  .stat-strip--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-strip--3 .stat {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .stat-strip--3 .stat:last-child {
+    border-bottom: 0;
+  }
+
+  .wrong-head {
+    display: block;
+  }
+
+  .wrong-side {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+    text-align: left;
+  }
+
+  .wrong-side .tag {
+    justify-content: flex-start;
+  }
+}

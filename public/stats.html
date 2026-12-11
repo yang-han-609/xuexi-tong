@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学情 · 学习TONG｜在线刷题与错题本</title>
+  <link rel="stylesheet" href="/assets/fonts/source-serif-4/source-serif-4.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/stats.css">
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <main>
+    <section class="stats-hero">
+      <div class="shell">
+        <div class="issue">学情</div>
+        <h1>学情不是分数，<br>是下一步。</h1>
+        <p class="lead">看正确率、分类薄弱项与最近七天的节奏。</p>
+        <div class="stat-strip" id="stats-strip">
+          <div class="stat"><strong>—</strong><span>累计答题</span></div>
+          <div class="stat"><strong>—</strong><span>总正确率</span></div>
+          <div class="stat"><strong>—</strong><span>未掌握错题</span></div>
+          <div class="stat"><strong>—</strong><span>已完成练习</span></div>
+        </div>
+        <div class="row mt-24"><label class="tiny" for="stats-days">统计周期</label><select class="select" id="stats-days" style="width:auto;min-width:120px;"><option value="7">近 7 天</option><option value="30" selected>近 30 天</option></select></div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="shell">
+        <div class="stats-grid">
+          <div class="panel stats-panel">
+            <div class="panel-head">
+              <h3>分类正确率</h3>
+              <span class="tiny">样本越多越可信</span>
+            </div>
+            <div class="panel-body" id="category-bars">
+              <div class="loading">正在统计</div>
+            </div>
+          </div>
+
+          <div class="panel stats-panel">
+            <div class="panel-head">
+              <h3 id="day-chart-title">近 30 天节奏</h3>
+              <span class="tiny">柱高为答题量</span>
+            </div>
+            <div class="panel-body" id="day-chart">
+              <div class="loading">正在统计</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="issue">下一步</div>
+            <h2>先补最短的板。</h2>
+          </div>
+          <p>按正确率从低到高排列，只统计至少作答 3 次的分类。点击可以直接开始该分类练习。</p>
+        </div>
+        <div class="panel" id="weak-list">
+          <div class="loading">正在找出薄弱项</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="shell">
+        <div class="stats-grid">
+          <div class="panel"><div class="panel-head"><h3>重点错题</h3><span class="tiny">按错误次数与掌握状态排列</span></div><div class="table-wrap"><table class="ledger"><thead><tr><th>题目</th><th>错误次数</th><th>状态</th></tr></thead><tbody id="stats-wrong"></tbody></table></div></div>
+          <div class="panel"><div class="panel-head"><h3>最近练习</h3><span class="tiny">点击查看逐题结果</span></div><div class="table-wrap"><table class="ledger"><thead><tr><th>时间</th><th>范围</th><th>得分</th></tr></thead><tbody id="stats-sessions"></tbody></table></div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-root"></div>
+  <script type="module" src="/js/stats.js"></script>
+</body>
+</html>
